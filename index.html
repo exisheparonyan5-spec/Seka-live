@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="hy">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09090b">
+  <title>SEKA LIVE — Ուղիղ եթեր</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Armenian:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">♠</span><span>SEKA<span class="brand-red">LIVE</span></span></a>
+    <div class="top-status"><span class="status-dot" id="statusDot"></span><span id="statusText">ՍՏՈՒԳՈՒՄ Է</span></div>
+    <button class="admin-open" id="adminOpen">ԱԴՄԻՆ <span>↗</span></button>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span></span> ՄԻԱՑԻՐ ՈՒՂԻՂ ԵԹԵՐԻՆ</div>
+        <h1>ԽԱՂԸ ՍԿՍՎՈՒՄ Է<br><em>ԱՅՍՏԵՂ։</em></h1>
+        <p>Դիտիր ուղիղ եթերը և միացիր համայնքին։</p>
+        <div class="suits" aria-hidden="true"><span>♠</span><span class="red-suit">♥</span><span>♣</span><span class="red-suit">♦</span></div>
+      </div>
+      <div class="cards-art" aria-hidden="true">
+        <div class="playing-card card-back"><b>♠</b><small>SEKA</small></div>
+        <div class="playing-card card-front"><b class="red-suit">A</b><strong class="red-suit">♥</strong><b class="bottom red-suit">A</b></div>
+        <div class="card-glow"></div>
+      </div>
+    </section>
+
+    <section class="content-grid">
+      <div class="live-panel panel">
+        <div class="panel-head"><div><span class="live-label"><i id="livePulse"></i> LIVE</span><h2>ՈՒՂԻՂ ԵԹԵՐ</h2></div><span class="viewer-count" id="viewerCount">SEKA MAIN</span></div>
+        <div class="video-stage" id="videoStage">
+          <div class="video-placeholder" id="videoPlaceholder">
+            <div class="play-symbol">▶</div>
+            <h3>ԵԹԵՐԸ ԱՌԱՅԺՄ ԱՆՋԱՏՎԱԾ Է</h3>
+            <p>Երբ ադմինը միացնի ուղիղ եթերը, այն կհայտնվի այստեղ։</p>
+          </div>
+          <div id="remoteVideo" class="video-layer"></div>
+          <div class="stage-corner">♠ SEKA LIVE</div>
+        </div>
+        <div class="live-foot"><span><b class="red-suit">♥</b> Միացիր և դիտիր իրական ժամանակում</span><span id="connectionLabel">ՍՊԱՍՈՒՄ Է</span></div>
+      </div>
+
+      <aside class="chat-panel panel">
+        <div class="chat-head"><div><span class="eyebrow">ՀԱՄԱՅՆՔ</span><h2>ՈՒՂԻՂ ՉԱՏ</h2></div><span class="chat-icon">✦</span></div>
+        <div class="chat-login" id="chatLogin">
+          <label for="viewerName">ՔՈ ԱՆՈՒՆԸ</label>
+          <input id="viewerName" maxlength="24" placeholder="Գրիր անունդ">
+          <button class="primary-btn" id="joinChat">ՄԻԱՆԱԼ ՉԱՏԻՆ <span>→</span></button>
+        </div>
+        <div class="chat-messages" id="chatMessages"><div class="empty-chat">Դեռ հաղորդագրություններ չկան։<br>Դարձիր առաջինը։</div></div>
+        <form class="chat-compose" id="chatForm">
+          <input id="chatInput" maxlength="240" placeholder="Գրիր հաղորդագրություն..." disabled>
+          <button type="submit" id="sendChat" disabled aria-label="Ուղարկել">➤</button>
+        </form>
+        <p class="chat-note">Հարգանքով շփվիր մյուս մասնակիցների հետ։</p>
+      </aside>
+    </section>
+    <footer><span>© 2026 SEKA LIVE</span><span>♠ <b>ԽԱՂԱԹՂԹԵՐԻ ՄԹՆՈԼՈՐՏ</b> ♥</span></footer>
+  </main>
+
+  <div class="modal hidden" id="adminModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <button class="modal-close" id="modalClose" aria-label="Փակել">×</button>
+      <div class="modal-suit">♠</div>
+      <div class="eyebrow">ՄԻԱՅՆ ԼԻԱԶՈՐՎԱԾ ԱՆՁԱՆՑ ՀԱՄԱՐ</div>
+      <h2 id="modalTitle">ԱԴՄԻՆ ՄՈՒՏՔ</h2>
+      <form id="loginForm" class="login-form">
+        <label>LOGIN<input id="loginName" autocomplete="username" required placeholder="Ադմինի մուտքանուն"></label>
+        <label>PASSWORD<input id="loginPassword" type="password" autocomplete="current-password" required placeholder="Ադմինի գաղտնաբառ"></label>
+        <p class="form-error" id="loginError"></p>
+        <button class="primary-btn" type="submit">ՄՈՒՏՔ ԳՈՐԾԵԼ <span>→</span></button>
+      </form>
+      <div id="adminControls" class="admin-controls hidden">
+        <div class="admin-status"><span class="status-dot" id="adminStatusDot"></span><span id="adminStatusText">ԵԹԵՐԸ ԱՆՋԱՏՎԱԾ Է</span></div>
+        <button class="primary-btn" id="startLive">▶ ՄԻԱՑՆԵԼ LIVE-Ը</button>
+        <button class="danger-btn" id="stopLive">■ ԱՆՋԱՏԵԼ LIVE-Ը</button>
+        <button class="logout-btn" id="logout">ԴՈՒՐՍ ԳԱԼ</button>
+        <p class="admin-hint">Եթերը կառավարելու համար թույլատրիր տեսախցիկի և խոսափողի օգտագործումը։</p>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="/src/app.js"></script>
+</body>
+</html>
